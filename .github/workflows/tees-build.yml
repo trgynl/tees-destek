@@ -9,6 +9,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: tees-build
+  cancel-in-progress: true
+
 jobs:
   run-tees-build:
     uses: ./.github/workflows/flutter-build.yml
