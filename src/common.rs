@@ -2515,7 +2515,21 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
     ThrottledInterval::new(i)
 }
 
+fn load_tees_client() {
+    const APP_NAME: &str = "TeesDestek";
+    const SERVER: &str = "destek.teesteknoloji.com.tr";
+    const KEY: &str = "qsJbFIzyjGEqsLRS+CHUFVrBIb29dKXmtFAmgjrsU2s=";
+    *config::APP_NAME.write().unwrap() = APP_NAME.to_owned();
+    let mut settings = config::OVERWRITE_SETTINGS.write().unwrap();
+    settings.insert(
+        keys::OPTION_CUSTOM_RENDEZVOUS_SERVER.to_owned(),
+        SERVER.to_owned(),
+    );
+    settings.insert(keys::OPTION_KEY.to_owned(), KEY.to_owned());
+}
+
 pub fn load_custom_client() {
+    load_tees_client();
     #[cfg(debug_assertions)]
     if let Ok(data) = std::fs::read_to_string("./custom.txt") {
         read_custom_client(data.trim());

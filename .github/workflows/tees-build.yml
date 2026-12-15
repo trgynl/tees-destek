@@ -1,0 +1,19 @@
+name: Tees Destek Windows Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - tees-destek
+
+permissions:
+  contents: write
+
+jobs:
+  run-tees-build:
+    uses: ./.github/workflows/flutter-build.yml
+    secrets: inherit
+    with:
+      upload-artifact: true
+      upload-tag: "tees-v1.0.0"
+      windows-only: true
