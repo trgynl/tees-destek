@@ -19,5 +19,5 @@ jobs:
     secrets: inherit
     with:
       upload-artifact: true
-      upload-tag: "tees-v1.0.0"
+      upload-tag: "tees-v1.0.1"
       windows-only: true
